@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import libraryBg from '../../assets/images/celestial-library-bg.jpg';
+import libraryBg from '../../assets/images/celestial-library-bg.webp';
 import { celestialSfx } from '../../audio/celestialSfx';
 import {
   InkArrowRight,

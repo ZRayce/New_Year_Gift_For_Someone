@@ -22,8 +22,7 @@
   display: grid;
   place-items: center;
   border: 1px solid rgba(217, 215, 232, 0.24);
-  background: rgba(9, 13, 28, 0.66);
-  backdrop-filter: blur(10px);
+  background: rgba(11, 13, 28, 0.82);
   color: rgba(217, 215, 232, 0.62);
   box-shadow: 0 8px 22px rgba(3, 5, 14, 0.42);
   transition:
@@ -53,8 +52,7 @@
   padding: 0 0.92rem 0 0.74rem;
   border-radius: 999px;
   border: 1px solid rgba(201, 173, 121, 0.4);
-  background: rgba(9, 13, 28, 0.68);
-  backdrop-filter: blur(10px);
+  background: rgba(11, 13, 28, 0.84);
   color: var(--silver);
   font-family: var(--font-body);
   font-size: 0.78rem;

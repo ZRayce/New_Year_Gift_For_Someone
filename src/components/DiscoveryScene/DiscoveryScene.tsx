@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import readingTableBg from '../../assets/images/reading-table-bg.jpg';
+import readingTableBg from '../../assets/images/reading-table-bg.webp';
 import { celestialSfx } from '../../audio/celestialSfx';
 import { recipientContent } from '../../content/recipient';
 import { letterContent } from '../../content/letter';
@@ -14,7 +14,7 @@ type Stage = 'idle' | 'opening' | 'cracked' | 'rising' | 'unfolding';
 
 export function DiscoveryScene({ onOpened }: DiscoverySceneProps) {
   const [stage, setStage] = useState<Stage>('idle');
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const timersRef = useRef<number[]>([]);
   const copy = recipientContent.scenes.discovery;
 
@@ -41,15 +41,20 @@ export function DiscoveryScene({ onOpened }: DiscoverySceneProps) {
     };
   }, []);
 
+  // Direct DOM transform avoids React re-renders per pointer move (silky 60fps!)
   const handleTiltMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (stage !== 'idle') return;
+    if (stage !== 'idle' || e.pointerType === 'touch' || !buttonRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
     const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-    setTilt({ rx: -ny * 10, ry: nx * 12 });
+    buttonRef.current.style.transform = `rotate(-1.1deg) rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 12).toFixed(2)}deg)`;
   };
 
-  const resetTilt = () => setTilt({ rx: 0, ry: 0 });
+  const resetTilt = () => {
+    if (buttonRef.current && stage === 'idle') {
+      buttonRef.current.style.transform = '';
+    }
+  };
 
   const triggerOpen = () => {
     if (stage !== 'idle') return;
@@ -129,15 +134,9 @@ export function DiscoveryScene({ onOpened }: DiscoverySceneProps) {
           transition={{ duration: 0.95, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
         >
           <button
+            ref={buttonRef}
             type="button"
             className={`folio-button folio-button--${stage}`}
-            style={
-              stage === 'idle'
-                ? {
-                    transform: `rotate(-1.1deg) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
-                  }
-                : undefined
-            }
             onMouseEnter={() => {
               if (!isStarted) celestialSfx.playHover();
             }}

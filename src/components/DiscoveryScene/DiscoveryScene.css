@@ -139,15 +139,14 @@
 
 .folio-aura {
   position: absolute;
-  inset: -34px;
+  inset: -44px;
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(227, 203, 152, 0.24) 0%,
-    rgba(169, 155, 207, 0.14) 38%,
-    transparent 72%
+    rgba(227, 203, 152, 0.22) 0%,
+    rgba(169, 155, 207, 0.12) 38%,
+    transparent 70%
   );
-  filter: blur(12px);
   pointer-events: none;
   transition: opacity 0.6s ease, transform 0.8s ease;
 }

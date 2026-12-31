@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import storybookBg from '../../assets/images/storybook-window.jpg';
+import storybookBg from '../../assets/images/storybook-window.webp';
 import { celestialSfx } from '../../audio/celestialSfx';
 import { InkArrowRight, MemoryEtching } from '../Icons/LibraryGlyphs';
 import { recipientContent } from '../../content/recipient';

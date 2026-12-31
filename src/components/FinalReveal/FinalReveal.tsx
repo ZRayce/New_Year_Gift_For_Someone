@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import warmLibraryBg from '../../assets/images/warm-library-finale.jpg';
+import warmLibraryBg from '../../assets/images/warm-library-finale.webp';
 import { celestialSfx } from '../../audio/celestialSfx';
 import {
   LibraryStamp,

@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
+import readingTableBg from './assets/images/reading-table-bg.webp';
+import storybookBg from './assets/images/storybook-window.webp';
+import warmLibraryBg from './assets/images/warm-library-finale.webp';
 import { StarField, type SceneId } from './components/StarField/StarField';
 import { IntroGate } from './components/IntroGate/IntroGate';
 import { MusicToggle } from './components/MusicToggle/MusicToggle';
@@ -27,6 +30,27 @@ export default function App() {
 
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
+  }, []);
+
+  // Quietly preload remaining scene WebP backgrounds so scene transitions never flash
+  useEffect(() => {
+    const preload = () => {
+      [readingTableBg, storybookBg, warmLibraryBg].forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      });
+    };
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(preload, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const tid = window.setTimeout(preload, 900);
+    return () => window.clearTimeout(tid);
   }, []);
 
   const goToScene = useCallback((next: SceneId) => {

@@ -115,6 +115,7 @@
   width: 50.6%;
   z-index: 1;
   overflow: hidden;
+  will-change: transform;
 }
 
 .intro-door--left {
@@ -181,20 +182,20 @@
   left: 50%;
   top: 0;
   bottom: 0;
-  width: 170px;
+  width: 210px;
   transform: translateX(-50%);
   transform-origin: center center;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(227, 203, 152, 0.14) 44%,
-    rgba(248, 240, 222, 0.42) 50%,
-    rgba(227, 203, 152, 0.14) 56%,
+    rgba(227, 203, 152, 0.14) 42%,
+    rgba(248, 240, 222, 0.38) 50%,
+    rgba(227, 203, 152, 0.14) 58%,
     transparent
   );
-  filter: blur(10px);
   z-index: 2;
   pointer-events: none;
+  will-change: opacity, transform;
 }
 
 .intro-center {

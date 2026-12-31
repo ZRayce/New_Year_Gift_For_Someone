@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import libraryBg from '../../assets/images/celestial-library-bg.jpg';
+import libraryBg from '../../assets/images/celestial-library-bg.webp';
 import { celestialSfx } from '../../audio/celestialSfx';
 import { musicManager } from '../../audio/musicManager';
 import {
@@ -34,7 +34,7 @@ export function LibraryScene({ onEnter }: LibrarySceneProps) {
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
     const onMove = (e: PointerEvent) => {
       const x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 14;
       const y = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 10;
@@ -58,6 +58,8 @@ export function LibraryScene({ onEnter }: LibrarySceneProps) {
         <img
           src={libraryBg}
           alt=""
+          decoding="async"
+          fetchPriority="high"
           className="library-scene__image"
           style={
             prefersReducedMotion

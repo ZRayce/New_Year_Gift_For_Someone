@@ -113,13 +113,6 @@ export function WishesScene({ onContinue }: WishesSceneProps) {
                 <stop offset="55%" stopColor="rgba(169, 155, 207, 0.1)" />
                 <stop offset="100%" stopColor="rgba(9, 13, 28, 0)" />
               </radialGradient>
-              <filter id="starGlow" x="-80%" y="-80%" width="260%" height="260%">
-                <feGaussianBlur stdDeviation="2.6" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
             </defs>
 
             {/* Subtle astrolabe celestial rings */}
@@ -261,12 +254,21 @@ export function WishesScene({ onContinue }: WishesSceneProps) {
                     );
                   })}
 
-                  {/* Constellation stars */}
+                  {/* Constellation stars (lightweight halo circle instead of GPU Gaussian filter) */}
                   {c.stars.map((_, starIdx) => {
                     const p = getStarCoords(c, starIdx);
                     const baseR = p.size === 'lg' ? 4.3 : p.size === 'md' ? 3.2 : 2.3;
                     return (
                       <g key={`${c.id}-star-${starIdx}`}>
+                        {(isActive || isDiscovered) && (
+                          <circle
+                            cx={p.x}
+                            cy={p.y}
+                            r={isActive ? baseR * 2.8 : baseR * 2.2}
+                            fill={isActive ? '#e3cb98' : '#c9ad79'}
+                            opacity={isActive ? 0.28 : 0.14}
+                          />
+                        )}
                         <motion.circle
                           cx={p.x}
                           cy={p.y}
@@ -278,7 +280,6 @@ export function WishesScene({ onContinue }: WishesSceneProps) {
                                 ? '#e3cb98'
                                 : '#e4e2f0'
                           }
-                          filter={isActive || isDiscovered ? 'url(#starGlow)' : undefined}
                           initial={false}
                           animate={{
                             opacity: isActive ? 1 : isDiscovered ? 0.92 : 0.72,
