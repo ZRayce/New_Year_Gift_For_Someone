@@ -1,0 +1,356 @@
+.intro-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding:
+    max(1.5rem, env(safe-area-inset-top))
+    max(1.5rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom))
+    max(1.5rem, env(safe-area-inset-left));
+}
+
+/* Rotate Phone Prompt */
+.intro-gate--rotate {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #1c1838 0%,
+    #0c1022 58%,
+    #060914 100%
+  );
+}
+
+.rotate-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 340px;
+  padding: 2.35rem 1.75rem 2.1rem;
+  border-radius: 6px;
+  background: rgba(13, 14, 30, 0.72);
+  border: 1px solid rgba(201, 173, 121, 0.3);
+  box-shadow: 0 24px 60px rgba(2, 4, 14, 0.7);
+}
+
+.rotate-glyph {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  margin: 1.4rem 0 1.25rem;
+}
+
+.rotate-phone-icon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform-origin: center center;
+}
+
+.rotate-card__title {
+  font-size: clamp(1.72rem, 6.8vw, 2.15rem);
+  font-weight: 500;
+  color: var(--parchment-light);
+}
+
+.rotate-card__text {
+  margin: 0.72rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: rgba(226, 223, 236, 0.9);
+}
+
+.rotate-card__sound-note {
+  margin: 0.95rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 173, 121, 0.32);
+  background: rgba(23, 21, 46, 0.65);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.3;
+}
+
+.rotate-card__sound-icon {
+  flex-shrink: 0;
+}
+
+.rotate-card__continue {
+  margin-top: 1.45rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 215, 232, 0.22);
+  color: rgba(217, 215, 232, 0.78);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.02rem;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.rotate-card__continue:hover {
+  color: var(--gold-bright);
+  border-color: rgba(227, 203, 152, 0.56);
+}
+
+/* Slow Cinematic Library Doors & Astrolabe Title Card */
+.intro-gate--cinema {
+  background: transparent;
+}
+
+.intro-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.6%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.intro-door--left {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    #050711 0%,
+    #0a0d1e 68%,
+    #13142b 98%,
+    #1c1836 100%
+  );
+  border-right: 1px solid rgba(201, 173, 121, 0.32);
+  box-shadow: 18px 0 60px rgba(0, 0, 0, 0.55);
+}
+
+.intro-door--right {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    #050711 0%,
+    #0a0d1e 68%,
+    #13142b 98%,
+    #1c1836 100%
+  );
+  border-left: 1px solid rgba(201, 173, 121, 0.32);
+  box-shadow: -18px 0 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Subtle recessed antique brass paneling on each door leaf */
+.intro-door__panel {
+  position: absolute;
+  inset: clamp(18px, 4vw, 46px);
+  border: 1px solid rgba(201, 173, 121, 0.09);
+  pointer-events: none;
+}
+
+.intro-door__filigree {
+  position: absolute;
+  inset: clamp(28px, 5vw, 60px);
+  border: 1px solid rgba(201, 173, 121, 0.05);
+  pointer-events: none;
+}
+
+.intro-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.intro-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 232, 198, 0.92) 0%,
+    rgba(201, 173, 121, 0.28) 55%,
+    transparent 100%
+  );
+}
+
+.intro-seam-glow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 170px;
+  transform: translateX(-50%);
+  transform-origin: center center;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(227, 203, 152, 0.14) 44%,
+    rgba(248, 240, 222, 0.42) 50%,
+    rgba(227, 203, 152, 0.14) 56%,
+    transparent
+  );
+  filter: blur(10px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.intro-center {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Opening pinpoint North Star */
+.intro-north-star {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    #fff7e6 0%,
+    rgba(228, 204, 154, 0.85) 35%,
+    rgba(201, 173, 121, 0) 72%
+  );
+  box-shadow: 0 0 42px 14px rgba(228, 204, 154, 0.32);
+  pointer-events: none;
+}
+
+.intro-astrolabe-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(280px, min(72vw, 88vh), 460px);
+  height: clamp(280px, min(72vw, 88vh), 460px);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.intro-astrolabe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.intro-kicker {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.96rem, min(2vw, 3.8vh), 1.18rem);
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 14px rgba(6, 9, 20, 0.9);
+}
+
+.intro-title {
+  position: relative;
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.05rem, min(5.4vw, 10.6vh), 3.75rem);
+  line-height: 1.09;
+  color: var(--parchment-light);
+  text-shadow: 0 4px 30px rgba(6, 9, 20, 0.96);
+  max-width: 17ch;
+  text-wrap: balance;
+}
+
+.intro-rule {
+  position: relative;
+  display: block;
+  width: clamp(72px, 18vw, 140px);
+  height: 1px;
+  margin: 0.95rem 0 0.85rem;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.intro-whisper {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.84rem, min(1.5vw, 3vh), 0.96rem);
+  letter-spacing: 0.04em;
+  color: rgba(226, 223, 236, 0.9);
+  text-shadow: 0 2px 14px rgba(6, 9, 20, 0.9);
+}
+
+.intro-sound-hint {
+  position: relative;
+  margin: 0.65rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.88rem, min(1.6vw, 3vh), 0.98rem);
+  color: rgba(226, 223, 236, 0.78);
+  text-shadow: 0 2px 12px rgba(6, 9, 20, 0.92);
+}
+
+.intro-actions {
+  position: relative;
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.62rem;
+}
+
+.intro-open-btn {
+  padding: 0.84rem 1.8rem;
+  font-size: 0.9rem;
+  border-color: rgba(228, 204, 154, 0.82);
+}
+
+.intro-quiet-link {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(217, 215, 232, 0.72);
+  padding: 0.25rem 0.7rem;
+  transition: color 0.25s ease;
+}
+
+.intro-quiet-link:hover {
+  color: var(--gold-bright);
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .intro-astrolabe-frame {
+    width: min(340px, 86vh);
+    height: min(340px, 86vh);
+  }
+  .intro-title {
+    font-size: clamp(1.72rem, 8vh, 2.35rem);
+    max-width: 24ch;
+  }
+  .intro-rule {
+    margin: 0.5rem 0 0.48rem;
+  }
+  .intro-actions {
+    margin-top: 0.72rem;
+    flex-direction: row;
+    gap: 0.95rem;
+  }
+  .intro-open-btn {
+    padding: 0.58rem 1.28rem;
+    font-size: 0.8rem;
+  }
+  .intro-sound-hint {
+    margin-top: 0.42rem;
+  }
+}

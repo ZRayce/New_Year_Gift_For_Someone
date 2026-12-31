@@ -1,0 +1,237 @@
+.library-scene {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding:
+    max(3.8rem, env(safe-area-inset-top))
+    max(1.5rem, env(safe-area-inset-right))
+    max(3.8rem, env(safe-area-inset-bottom))
+    max(1.5rem, env(safe-area-inset-left));
+  overflow: hidden;
+}
+
+.library-scene__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.library-scene__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: saturate(0.95) brightness(0.78);
+  transition: transform 0.65s var(--ease-silk);
+  will-change: transform;
+}
+
+.library-scene__moonlight {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(
+      ellipse 38% 58% at 50% 24%,
+      rgba(169, 155, 207, 0.14) 0%,
+      rgba(85, 65, 138, 0.06) 45%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 46% 32% at 30% 18%,
+      rgba(217, 215, 232, 0.08) 0%,
+      transparent 70%
+    );
+  animation: moonBreathe 10s ease-in-out infinite;
+}
+
+@keyframes moonBreathe {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.library-scene__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 64% at 50% 45%, rgba(9, 13, 28, 0.12) 0%, rgba(9, 13, 28, 0.76) 100%),
+    linear-gradient(
+      180deg,
+      rgba(9, 13, 28, 0.52) 0%,
+      rgba(9, 13, 28, 0.22) 38%,
+      rgba(9, 13, 28, 0.34) 72%,
+      rgba(9, 13, 28, 0.84) 100%
+    );
+}
+
+.library-scene__lectern-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  width: clamp(140px, 24vw, 280px);
+  height: clamp(80px, 12vw, 150px);
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(227, 203, 152, 0.26) 0%,
+    rgba(201, 173, 121, 0.08) 50%,
+    transparent 74%
+  );
+  animation: lecternPulse 5.4s ease-in-out infinite;
+}
+
+@keyframes lecternPulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: translateX(-50%) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+/* Soft alcove candlelight bokeh orbs blending into the painting */
+.candle-orb {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(227, 196, 138, 0.22) 0%,
+    rgba(201, 160, 102, 0.07) 44%,
+    transparent 72%
+  );
+  filter: blur(8px);
+}
+
+.library-scene__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 780px;
+}
+
+.library-scene__heading {
+  margin-top: 1.15rem;
+  font-size: clamp(2.3rem, min(6.2vw, 11.5vh), 4.9rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.06;
+  color: #f4ecda;
+  text-shadow: 0 4px 32px rgba(6, 8, 22, 0.92), 0 1px 0 rgba(255, 250, 238, 0.14);
+}
+
+.library-scene__subtitle {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.12rem, min(2.3vw, 4.2vh), 1.56rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: rgba(226, 223, 236, 0.92);
+  text-shadow: 0 2px 18px rgba(9, 13, 28, 0.95);
+  text-wrap: balance;
+  max-width: 48ch;
+}
+
+.library-scene__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: clamp(1.1rem, 3.2vh, 1.85rem) 0 clamp(1.2rem, 3.5vh, 2.05rem);
+}
+
+.library-scene__diamond {
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(227, 203, 152, 0.82);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.library-scene__cta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.library-scene__cta {
+  padding: 0.92rem 2.15rem;
+}
+
+.library-sound-nudge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 173, 121, 0.28);
+  background: rgba(9, 13, 28, 0.56);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.92rem, 1.8vw, 1.02rem);
+  letter-spacing: 0.02em;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.library-sound-nudge:hover {
+  border-color: rgba(227, 203, 152, 0.65);
+  background: rgba(24, 21, 46, 0.72);
+  color: var(--parchment-light);
+}
+
+.library-sound-nudge--on {
+  border-color: rgba(201, 173, 121, 0.42);
+  color: rgba(244, 236, 218, 0.88);
+}
+
+/* Mobile landscape: compact, cinematic, everything fits cleanly above fold */
+@media (max-height: 540px) and (orientation: landscape) {
+  .library-scene {
+    padding-top: max(2.6rem, env(safe-area-inset-top));
+    padding-bottom: max(1.8rem, env(safe-area-inset-bottom));
+  }
+  .candle-orb {
+    opacity: 0.35;
+  }
+  .library-scene__heading {
+    margin-top: 0.65rem;
+    font-size: clamp(2rem, 8.8vh, 3.1rem);
+  }
+  .library-scene__subtitle {
+    margin-top: 0.5rem;
+    font-size: 1.08rem;
+  }
+  .library-scene__divider {
+    margin: 0.75rem 0 0.9rem;
+  }
+  .library-scene__cta {
+    padding: 0.68rem 1.7rem;
+    font-size: 0.86rem;
+  }
+  .library-scene__cta-stack {
+    gap: 0.58rem;
+  }
+  .library-sound-nudge {
+    font-size: 0.88rem;
+    padding: 0.32rem 0.82rem;
+  }
+}

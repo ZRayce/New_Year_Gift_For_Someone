@@ -1,0 +1,296 @@
+/* ============================================================================
+   A Letter Across the Stars | Design Tokens & Global Styles
+   Enchanted Celestial Library Palette & Warm Editorial Typography
+   ============================================================================ */
+
+:root {
+  /* Palette */
+  --midnight: #090d1c;
+  --indigo: #17152e;
+  --indigo-soft: #221f42;
+  --violet: #55418a;
+  --lavender: #a99bcf;
+  --silver: #d9d7e8;
+  --parchment: #e9dfc9;
+  --parchment-deep: #dfd2b5;
+  --parchment-light: #f5eee0;
+  --gold: #c9ad79;
+  --gold-bright: #e4cc9a;
+  --gold-dim: rgba(201, 173, 121, 0.32);
+  --ink: #27202e;
+  --ink-soft: #43374c;
+  --wax: #6d2638;
+  --wax-deep: #481725;
+  --wax-highlight: #964155;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-engraved: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-script: 'Pinyon Script', 'Cormorant Garamond', 'Brush Script MT', cursive;
+
+  /* Transitions */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--midnight);
+  color: var(--silver);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  position: relative;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgba(201, 173, 121, 0.35);
+  color: #fffaf0;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(9, 13, 28, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 173, 121, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 173, 121, 0.5);
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #1c193b 0%, var(--midnight) 62%, #050711 100%);
+}
+
+.scene-stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+/* Soft, warm human eyebrow label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.55vw, 1.12rem);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--gold-bright);
+  opacity: 0.94;
+  text-shadow: 0 2px 14px rgba(9, 13, 28, 0.85);
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.72;
+}
+
+@media (max-width: 480px) {
+  .eyebrow::before,
+  .eyebrow::after {
+    width: 14px;
+  }
+}
+
+/* Display Heading */
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--parchment-light);
+  text-shadow: 0 2px 28px rgba(9, 13, 28, 0.92), 0 0 40px rgba(169, 155, 207, 0.2);
+  text-wrap: balance;
+  margin: 0;
+}
+
+/* Soft top scroll scrim so fixed chapter dots & audio pill stay readable */
+.top-chrome-scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 35;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 13, 28, 0.92) 0%,
+    rgba(9, 13, 28, 0.56) 58%,
+    rgba(9, 13, 28, 0) 100%
+  );
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .top-chrome-scrim {
+    height: 56px;
+  }
+}
+
+/* Primary Celestial Button (warmer, more tactile & easier to read) */
+.celestial-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.88rem 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(227, 203, 152, 0.62);
+  background: linear-gradient(
+    180deg,
+    rgba(30, 27, 58, 0.88) 0%,
+    rgba(14, 13, 30, 0.94) 100%
+  );
+  color: var(--parchment-light);
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1.3vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 12px 34px rgba(4, 6, 16, 0.62),
+    inset 0 1px 0 rgba(233, 223, 201, 0.24),
+    0 0 28px rgba(201, 173, 121, 0.14);
+  transition:
+    transform 0.35s var(--ease-silk),
+    border-color 0.35s var(--ease-silk),
+    box-shadow 0.35s var(--ease-silk),
+    background 0.35s var(--ease-silk);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+.celestial-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(244, 236, 218, 0.14),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-silk);
+}
+
+.celestial-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 18px 42px rgba(4, 6, 16, 0.72),
+    inset 0 1px 0 rgba(255, 248, 229, 0.28),
+    0 0 28px rgba(201, 173, 121, 0.22);
+}
+
+.celestial-btn:hover::before {
+  opacity: 1;
+}
+
+.celestial-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.celestial-btn--warm {
+  border-color: rgba(228, 204, 154, 0.88);
+  background: linear-gradient(
+    180deg,
+    rgba(48, 39, 72, 0.9) 0%,
+    rgba(20, 17, 38, 0.95) 100%
+  );
+  box-shadow:
+    0 14px 36px rgba(4, 6, 16, 0.65),
+    0 0 42px rgba(201, 173, 121, 0.32),
+    inset 0 1px 0 rgba(255, 248, 229, 0.3);
+}
+
+.celestial-btn--ghost {
+  background: rgba(9, 13, 28, 0.56);
+  border-color: rgba(217, 215, 232, 0.34);
+  color: var(--parchment-light);
+  padding: 0.72rem 1.45rem;
+  font-size: 0.85rem;
+}
+
+.celestial-btn--ghost:hover {
+  border-color: rgba(227, 203, 152, 0.7);
+  background: rgba(24, 21, 46, 0.76);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ornament-rule__line {
+  width: clamp(44px, 9vw, 96px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 173, 121, 0.65), transparent);
+}

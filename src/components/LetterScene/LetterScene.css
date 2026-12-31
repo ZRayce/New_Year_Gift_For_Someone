@@ -1,0 +1,414 @@
+.letter-scene {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  padding:
+    max(4.8rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(4.2rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+
+.letter-progress-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, rgba(169, 155, 207, 0.65), var(--gold-bright));
+  box-shadow: 0 0 10px rgba(227, 203, 152, 0.55);
+  z-index: 45;
+  pointer-events: none;
+}
+
+.letter-scene__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.letter-scene__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.42) blur(3px) saturate(0.88);
+  transform: scale(1.04);
+}
+
+.letter-scene__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 44%, rgba(201, 173, 121, 0.11) 0%, rgba(9, 13, 28, 0.78) 76%),
+    linear-gradient(180deg, rgba(9, 13, 28, 0.65) 0%, rgba(9, 13, 28, 0.5) 50%, rgba(9, 13, 28, 0.88) 100%);
+}
+
+.letter-scene__container {
+  position: relative;
+  z-index: 3;
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.letter-scene__header {
+  margin-bottom: 1.85rem;
+  text-align: center;
+}
+
+.parchment-perspective {
+  width: 100%;
+  perspective: 1400px;
+}
+
+/* Handcrafted Parchment Keepsake Sheet with subtle stacked page underneath */
+.parchment-sheet {
+  position: relative;
+  width: 100%;
+  transform-origin: center top;
+  border-radius: 6px;
+  padding: clamp(2.2rem, 5.5vw, 4.4rem) clamp(1.35rem, 5.6vw, 4.3rem);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 250, 238, 0.7) 0%, transparent 48%),
+    radial-gradient(circle at 84% 88%, rgba(198, 176, 132, 0.34) 0%, transparent 52%),
+    linear-gradient(168deg, #f4ecdc 0%, #e9dfc9 54%, #dfd1b3 100%);
+  box-shadow:
+    0 2px 0 -1px rgba(226, 213, 185, 0.7),
+    6px 8px 0 -2px rgba(212, 198, 168, 0.42),
+    0 34px 90px rgba(3, 4, 14, 0.76),
+    0 0 65px rgba(201, 173, 121, 0.12),
+    inset 0 0 0 1px rgba(154, 121, 68, 0.42),
+    inset 0 0 58px rgba(138, 108, 60, 0.18);
+  overflow: hidden;
+}
+
+/* Subtle paper grain overlay */
+.parchment-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.parchment-sheet__frame {
+  position: absolute;
+  inset: clamp(11px, 2vw, 20px);
+  border: 1px solid rgba(154, 121, 68, 0.36);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.parchment-sheet__frame::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(154, 121, 68, 0.16);
+  border-radius: 2px;
+}
+
+.corner-flourish {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: rgba(140, 108, 57, 0.52);
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner-flourish--tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.corner-flourish--tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.corner-flourish--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.corner-flourish--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+/* Antique tilted ex-libris ink stamp (interactive press!) */
+.parchment-stamp-wrap {
+  position: absolute;
+  top: clamp(1.3rem, 3.6vw, 2.2rem);
+  right: clamp(1.2rem, 3.6vw, 2.2rem);
+  transform: rotate(9deg);
+  opacity: 0.72;
+  padding: 0;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.parchment-ribbon {
+  position: absolute;
+  top: -2px;
+  right: clamp(6.6rem, 13vw, 9.2rem);
+  width: 19px;
+  height: 54px;
+  padding: 0;
+  background: linear-gradient(90deg, #5d1e30 0%, #863147 48%, #541a2b 100%);
+  box-shadow: 0 6px 14px rgba(32, 10, 18, 0.34);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  z-index: 5;
+  transform-origin: top center;
+  cursor: pointer;
+}
+
+.parchment-sheet__sprig {
+  position: absolute;
+  right: 8px;
+  bottom: 10px;
+  width: clamp(92px, 18vw, 138px);
+  height: auto;
+  opacity: 0.38;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+/* Soft temporary horizontal paper-fold shadows fading as the letter flattens */
+.parchment-fold-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 46px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.parchment-fold-shadow--top {
+  top: 26%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(92, 68, 38, 0.14) 50%,
+    transparent
+  );
+}
+
+.parchment-fold-shadow--mid {
+  top: 58%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(92, 68, 38, 0.12) 50%,
+    transparent
+  );
+}
+
+.letter-replay-link {
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: rgba(217, 215, 232, 0.7);
+  padding: 0.3rem 0.7rem;
+  transition: color 0.25s ease;
+}
+
+.letter-replay-link:hover {
+  color: var(--gold-bright);
+}
+
+.parchment-sheet__emblem-mark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+  color: #8c6c39;
+}
+
+@media (max-width: 560px) {
+  .parchment-stamp-wrap {
+    transform: rotate(9deg) scale(0.76);
+    top: 0.55rem;
+    right: 0.5rem;
+  }
+  .parchment-ribbon {
+    right: 4.9rem;
+    width: 15px;
+    height: 40px;
+  }
+}
+
+.parchment-sheet__top {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.parchment-sheet__emblem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: #8c6c39;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+}
+
+.parchment-sheet__rule {
+  width: clamp(32px, 8vw, 72px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(140, 108, 57, 0.55), transparent);
+}
+
+.parchment-sheet__date {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-engraved);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6b5535;
+}
+
+.parchment-sheet__body {
+  position: relative;
+  z-index: 2;
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+.parchment-sheet__salutation {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 2.75rem);
+  font-weight: 600;
+  font-style: italic;
+  color: #2b2033;
+  margin: 0 0 0.85rem;
+  line-height: 1.15;
+}
+
+.parchment-sheet__greeting {
+  font-family: var(--font-body);
+  font-size: clamp(1.06rem, 1.9vw, 1.18rem);
+  font-weight: 500;
+  color: #4f2a3d;
+  margin: 0 0 1.45rem;
+}
+
+.parchment-sheet__paragraph {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.92;
+  color: #2a2231;
+  margin: 0 0 1.38rem;
+  letter-spacing: 0.004em;
+}
+
+.parchment-sheet__paragraph--emphasis {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.44rem);
+  font-weight: 600;
+  color: #3f263b;
+  margin: 1.85rem 0 1.45rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(154, 121, 68, 0.55);
+}
+
+.parchment-sheet__closing {
+  margin-top: 2.3rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(154, 121, 68, 0.3);
+}
+
+.parchment-sheet__closing-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 1.95rem);
+  font-weight: 700;
+  color: #2a1e30;
+  margin: 0 0 1.1rem;
+}
+
+.parchment-sheet__signoff {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  color: #423548;
+  margin: 0 0 0.65rem;
+}
+
+.parchment-sheet__anon-sig {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.28rem, 2.3vw, 1.52rem);
+  font-weight: 500;
+  color: #4d3040;
+  margin: 0 0 0.9rem;
+}
+
+.parchment-sheet__heart {
+  font-size: 1.45rem;
+  color: #8c485a;
+  margin: 0;
+  line-height: 1;
+}
+
+/* Bottom progression */
+.letter-scene__footer {
+  margin-top: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.15rem;
+}
+
+.letter-scene__hint {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: rgba(217, 215, 232, 0.8);
+}
+
+@media (max-width: 560px) {
+  .parchment-sheet {
+    padding: 2rem 1.25rem 2.2rem;
+  }
+  .parchment-sheet__paragraph {
+    font-size: 0.99rem;
+    line-height: 1.84;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .letter-scene {
+    padding-top: max(3.4rem, env(safe-area-inset-top));
+    padding-left: max(2.2rem, env(safe-area-inset-left));
+    padding-right: max(2.2rem, env(safe-area-inset-right));
+  }
+  .letter-scene__container {
+    max-width: 680px;
+  }
+  .parchment-sheet {
+    padding: 2.1rem 2.6rem;
+  }
+  .parchment-sheet__paragraph {
+    font-size: 1rem;
+    line-height: 1.82;
+  }
+}
